@@ -41,7 +41,7 @@
 |hInstance| unsafe { GetModuleHandleW(null_mut()) }|ウィンドウプロシージャが関連付けられているインスタンス（アプリケーション）へのハンドル。nullを渡すと現在のプロセスのインスタンスハンドルを取得を取得する|
 |hIcon| null_mut()|クラス アイコンへのハンドル。nullを設定するとdefaultのアイコンが設定される|
 |hCursor| null_mut()|クラス カーソルへのハンドル。nullを設定するとカーソルは設定されない|
-|hbrBackground| null_mut()|クラスの背景ブラシへのハンドル。|
+|hbrBackground| null_mut()|クラスの背景ブラシへのハンドル。何も描画されていない場合に表示される色。これはあまり考えなくてもいい項目|
 |lpszMenuName| null_mut()|リソースファイルに名前が表示されるクラスメニューのリソース名。 nullを設定するとメニューは表示されない|
 |lpszClassName| window_class_name.as_ptr()|ウィンドウクラスの名前を指定します。|
 
