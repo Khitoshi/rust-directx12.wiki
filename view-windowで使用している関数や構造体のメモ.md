@@ -45,12 +45,12 @@
 |lpszMenuName| null_mut()|リソースファイルに名前が表示されるクラスメニューのリソース名。 nullを設定するとメニューは表示されない|
 |lpszClassName| window_class_name.as_ptr()|ウィンドウクラスの名前を指定します。|
 
-
-
-
 <details>
 <summary>cbClsExtraとcbWndExtraの違い</summary>
 cbWndExtraは各ウィンドウに関連付けられた追加メモリのサイズを指定します。<br>
 これは、各ウィンドウごとに独立しているため、異なるウィンドウ間でデータを共有することはありません。<br>
 そのため、複数のウィンドウを作成する場合や、特定のウィンドウに特定のデータを関連付けたい場合に使用します。<br>
 </details>
+
+## より詳しく
+[Direct3D12-ゲームグラフィックス実践ガイド](https://www.amazon.co.jp/Direct3D12-ゲームグラフィックス実践ガイド-Pocol/dp/4297123657)を買って読みましょう
