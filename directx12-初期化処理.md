@@ -37,7 +37,7 @@ ID3D12DeviceはDirect3D12の中心的なオブジェクトで、グラフィッ�
 このパラメータは
 デバイスを作成する際に使用するビデオアダプターへのポインタを設定
 
-### minimumfeaturelevel:D3D_FEATURE_LEVEL
+### minimumfeaturelevel: [D3D_FEATURE_LEVEL](ttps://learn.microsoft.com/ja-jp/windows/win32/api/d3dcommon/ne-d3dcommon-d3d_feature_level)
 `D3D_FEATURE_LEVEL`は、デバイスがサポートするDirect3Dの機能のセット（バージョン）を指定するための指標です<br>
 このバージョンはGPUによって定義されている<br>
 [公式docs](https://learn.microsoft.com/ja-jp/windows/win32/direct3d11/overviews-direct3d-11-devices-downlevel-intro?redirectedfrom=MSDN#direct3d-12-feature-support-feature-levels-12_2-through-11_0)
@@ -74,7 +74,7 @@ CommandAllocatorで確保したメモリ上にCommandListでコマンドが記�
 |Err|Error|
 
 ## パラメータ詳細
-### pdesc: *const D3D12_COMMAND_QUEUE_DESC
+### pdesc: *const [D3D12_COMMAND_QUEUE_DESC](ttps://learn.microsoft.com/ja-jp/windows/win32/api/d3d12/ns-d3d12-d3d12_command_queue_desc)
 コマンドキューの種類を設定するための構造体
 [ns-d3d12-d3d12_command_queue_desc](https://learn.microsoft.com/ja-jp/windows/win32/api/d3d12/ns-d3d12-d3d12_command_queue_desc)
 
