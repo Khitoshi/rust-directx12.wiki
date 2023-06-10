@@ -32,7 +32,7 @@
 ### `Window::process_messages(&mut self, resource: &mut crate::renderer::MainRenderingResources) -> std::result::Result<(), Dx12Error>`
 
 |引数|型|意味|
-|-|-|
+|-|-|-|
 |resource|&mut crate::renderer::MainRenderingResources|directx12の描画処理を担っている|
 
 |state|戻り値|
