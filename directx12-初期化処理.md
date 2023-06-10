@@ -33,9 +33,10 @@ where
 
 ## パラメータ詳細
 ### flags
-DXGI_CREATE_FACTORY_DEBUG 又は 0 が指定できる
-DXGI_CREATE_FACTORY_DEBUGを指定するとデバッグ情報が有効になるので開発中はDXGI_CREATE_FACTORY_DEBUGを指定して
+`DXGI_CREATE_FACTORY_DEBUG` 又は 0 が指定できる
+`DXGI_CREATE_FACTORY_DEBUG`を指定するとデバッグ情報が有効になるので開発中は`DXGI_CREATE_FACTORY_DEBUG`を指定して
 生成を行う
+
 
 
 
@@ -80,12 +81,12 @@ ID3D12DeviceはDirect3D12の中心的なオブジェクトで、グラフィッ�
 > コマンドキューとは、コマンドリストという[GPU](http://d.hatena.ne.jp/keyword/GPU)が実行するべき命令のリストを、指定した順序で　[GPU](http://d.hatena.ne.jp/keyword/GPU)に転送するための仕組みです。
 
 コマンド関係のインターフェースと関連付けて説明をすると<br>
-CommandAllocatorでメモリが確保し、<br>
-CommandAllocatorで確保したメモリ上にCommandListでコマンドが記録され、<br>
-記録されたコマンドリストがCommandQueueによってGPUに送信されます。<br>
+`CommandAllocator`でメモリが確保し、<br>
+`CommandAllocator`で確保したメモリ上に`CommandList`でコマンドが記録され、<br>
+記録されたコマンドリストが`CommandQueue`によってGPUに送信されます。<br>
 この一連のフローを通じて、アプリケーションはGPUに対して描画などの指示を行うことができます。<br>
 
-つまりこのオブジェクトは記録されたコマンドリストをGPUに送信するためのqueueという事になる
+つまりこのオブジェクトは記録されたコマンドリストをGPUに送信するための`queue`という事になる
 また描画コマンド実行の同期処理を行うためのメソッドの提供をしている
 
 コマンドキューを生成するには
@@ -193,7 +194,7 @@ pub struct DXGI_SWAP_CHAIN_DESC1 {
 |Height|解像度の縦幅|
 |Format|フレームバッファの[pixelフォーマット](https://learn.microsoft.com/ja-jp/windows/win32/api/dxgiformat/ne-dxgiformat-dxgi_format) |
 |Stereo|立体視を使用するか有無を指定|
-|SampleDesc|サンプリングの品質(Quality)や回数を指定(Count)|
+|SampleDesc|サンプリングの品質`Quality`や回数を指定`Count`|
 |BufferUsage|フレームバッファの使用方法を指定|
 |BufferCount|バックバッファの数，ダブルバッファリングだと2，トリプルバッファリングだと3|
 |Scaling|フレームバッファとウィンドウのサイズが異なる場合の表示方法を指定|
@@ -204,7 +205,7 @@ pub struct DXGI_SWAP_CHAIN_DESC1 {
 
 ### pfullscreendesc: Option\<*const [DXGI_SWAP_CHAIN_FULLSCREEN_DESC](https://microsoft.github.io/windows-docs-rs/doc/windows/Win32/Graphics/Dxgi/struct.DXGI_SWAP_CHAIN_FULLSCREEN_DESC.html#)>
 [dxgi_swap_chain_fullscreen_desc](https://learn.microsoft.com/ja-jp/windows/win32/api/dxgi1_2/ns-dxgi1_2-dxgi_swap_chain_fullscreen_desc)
-スワップ チェーンの全画面表示モードを指定
+スワップチェーンの全画面表示モードを指定
 ```
 pub struct DXGI_SWAP_CHAIN_FULLSCREEN_DESC {
     pub RefreshRate: DXGI_RATIONAL,
@@ -216,7 +217,7 @@ pub struct DXGI_SWAP_CHAIN_FULLSCREEN_DESC {
 
 |field|意味|
 |-|-|
-|RefreshRate|リフレッシュレート(Hz単位)を指定.120HzであればDenominatorに1,Numeratorに120を設定する|
+|RefreshRate|リフレッシュレート(Hz単位)を指定.120Hzであれば`Denominator`に1,`Numerator`に120を設定する|
 |ScanlineOrdering|走査線の指定.ラスターが表面上に画像を作成するために使用する方法を示すフラグ|
 |Scaling|拡大縮小の設定．モニタの解像度に合わせるために、画像をどのように引き伸ばすかを示すフラグ。|
 |Windowed|スワップチェーンがウィンドウモードであるかどうかを示すブール値。スワップ チェーンがウィンドウモードの場合はtrue。それ以外の場合はfalse|
@@ -352,7 +353,7 @@ Direct3dの場合はレンダーターゲットが描画先になり，
 リソースとは
 単にメモリ領域を持つオブジェクトが分かっているだけで，具体的にどこのGPUアドレスにあるのかはわからない
 それを具体的にさせるのがリソースビューオブジェクトになる
-今回はswapchainで作成したバッファを使用する為,記述は省く
+今回は`SwapChain`で作成したバッファを使用する為,記述は省く
 ```
 windows::Windows::Win32::Graphics::Dxgi::IDXGISwapChain4
 pub unsafe fn GetBuffer<T>(&self, buffer: u32) -> ::windows_core::Result<T>
@@ -422,7 +423,7 @@ where
 
 ### パラメータ詳細
 #### presource: [ID3D12Resource](https://microsoft.github.io/windows-docs-rs/doc/windows/Win32/Graphics/Direct3D12/struct.ID3D12Resource.html#)
-CreateRenderTargetViewで生成したオブジェクトつまりレンダーターゲットビューになる
+`CreateRenderTargetView`で生成したオブジェクトつまりレンダーターゲットビューになる
 ダブルバッファリングの場合2つ作成する
 
 #### pdesc: *const [D3D12_RENDER_TARGET_VIEW_DESC](https://microsoft.github.io/windows-docs-rs/doc/windows/Win32/Graphics/Direct3D12/struct.D3D12_RENDER_TARGET_VIEW_DESC.html#)
