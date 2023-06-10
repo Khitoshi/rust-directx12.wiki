@@ -1,5 +1,6 @@
 # DirectX12で必ず初期化する必要のある項目は主に以下の9点
 
+1. ファクトリ
 1. デバイス
 1. コマンドキュー
 1. スワップチェイン
@@ -8,6 +9,33 @@
 1. レンダーターゲットビュー
 1. フェンス
 
+
+
+
+# ファクトリ
+DXGIの各オブジェクトを生成するためのオブジェクト
+[公式docs](https://learn.microsoft.com/ja-jp/windows/win32/api/dxgi1_3/nf-dxgi1_3-createdxgifactory2)
+```
+windows::Windows::Win32::Graphics::Dxgi
+pub unsafe fn CreateDXGIFactory2<T>(flags: u32) -> ::windows_core::Result<T>
+where
+    T: ::windows_core::ComInterface,
+```
+
+|パラメータ|型|
+|-|-|
+|flags|u32|
+
+|field|値|
+|-|-|
+|Ok|IDXGIFactory|
+|Err|Error|
+
+## パラメータ詳細
+### flags
+DXGI_CREATE_FACTORY_DEBUG 又は 0 が指定できる
+DXGI_CREATE_FACTORY_DEBUGを指定するとデバッグ情報が有効になるので開発中はDXGI_CREATE_FACTORY_DEBUGを指定して
+生成を行う
 
 
 
