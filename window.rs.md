@@ -25,7 +25,7 @@
 |failed|Err(Dx12Error)|
 
 #### 処理
-主にCreateWindowExW,ShowWindowの処理をしています。<br>
+主に[CreateWindowExW,ShowWindow](https://github.com/Khitoshi/rust-directx12/wiki/window.rsで使用されている関数の詳細)の処理をしています。<br>
 これらが成功した場合は`Window`構造体のインスタンスを返します。何か問題が発生した場合は`Dx12Error`型のエラーを返します。<br>
 <br>
 
